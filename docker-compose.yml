@@ -1,0 +1,29 @@
+services:
+  web:
+    image: web-app
+    build: .
+    ports:
+      - "8000:5000"
+  redis:
+    image: redis:8-alpine
+  # mysql:
+  #   image: mysql
+
+# "8000:5000": Flask listens on 5000 inside the container (your EXPOSE 5000), and you open it on your machine at port 8000.
+
+# docker compose config      # validates the YAML; prints the parsed file or the exact error
+# docker compose up --build
+
+# Then open http://localhost:8000. You should see Hello Krish! I have been seen 1 times., and the number should go up on each refresh.
+# Press Ctrl+C to stop, and use docker compose down to remove the containers.
+# docker compose down --rmi all
+
+# docker compose stop <- what the instructor used
+
+# FOR EVERYTHING IN MY MACHINE
+# docker compose down                # remove this project's stopped containers first
+# docker image prune -a              # remove every image not used by a container
+
+# Full cleanup (be careful):
+# docker system prune -a
+# This removes all stopped containers, unused networks, all unused images and the build cache, from every project on your machine, not just this one. It asks for confirmation first.
